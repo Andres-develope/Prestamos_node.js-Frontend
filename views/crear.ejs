@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuevo Préstamo — Panel Admin</title>
+    <meta name="description" content="Formulario para crear un nuevo préstamo">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="/menu" class="navbar-brand">
+            <span class="brand-dot"></span>
+            Panel Admin
+        </a>
+        <div class="navbar-links">
+            <a href="/prestamos">← Volver a préstamos</a>
+            <a href="/logout" class="nav-logout">🚪 Cerrar sesión</a>
+        </div>
+    </nav>
+
+    <div class="container" style="max-width:580px;">
+        <div class="page-header">
+            <a href="/prestamos" class="back-link">← Volver</a>
+        </div>
+
+        <div class="card">
+            <div class="card-header" style="margin-bottom:1.75rem;">
+                <h1 class="card-title">✨ Crear Préstamo</h1>
+            </div>
+
+            <% if (error) { %>
+            <div class="alert alert-error">
+                <span class="alert-icon">⚠️</span>
+                <span><%= error %></span>
+            </div>
+            <% } %>
+
+            <form action="/prestamos/crear" method="POST" id="form-crear">
+                <div class="form-group">
+                    <label for="cliente">Nombre del Cliente</label>
+                    <input
+                        type="text"
+                        id="cliente"
+                        name="cliente"
+                        placeholder="Ej: Juan García"
+                        required
+                        autocomplete="name"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="monto">Monto del Préstamo ($)</label>
+                    <input
+                        type="number"
+                        id="monto"
+                        name="monto"
+                        placeholder="Ej: 500000"
+                        step="0.01"
+                        min="1"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="tasa_interes">Tasa de Interés (%)</label>
+                    <input
+                        type="number"
+                        id="tasa_interes"
+                        name="tasa_interes"
+                        placeholder="Ej: 2.5"
+                        step="0.01"
+                        min="0"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="plazo_meses">Plazo (Meses)</label>
+                    <input
+                        type="number"
+                        id="plazo_meses"
+                        name="plazo_meses"
+                        placeholder="Ej: 12"
+                        step="1"
+                        min="1"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="estado">Estado del Préstamo</label>
+                    <select id="estado" name="estado" required>
+                        <option value="Pendiente">Pendiente</option>
+                        <option value="Aprobado">Aprobado</option>
+                        <option value="Pagado">Pagado</option>
+                        <option value="Rechazado">Rechazado</option>
+                    </select>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" id="btn-guardar">
+                        💾 Guardar préstamo
+                    </button>
+                    <a href="/prestamos" class="btn btn-secondary">❌ Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('form-crear').addEventListener('submit', function() {
+            const btn = document.getElementById('btn-guardar');
+            btn.textContent = '⏳ Guardando...';
+            btn.disabled = true;
+        });
+    </script>
+</body>
+</html>

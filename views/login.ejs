@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión — Panel de Usuarios</title>
+    <meta name="description" content="Accede al panel de administración de usuarios">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="login-wrapper">
+        <div class="login-card">
+            <div class="login-logo">
+                <div class="logo-icon">🚀</div>
+                <h1>Panel Admin</h1>
+                <p>Ingresa tus credenciales para continuar</p>
+            </div>
+
+            <% if (error) { %>
+            <div class="alert alert-error">
+                <span class="alert-icon">⚠️</span>
+                <span><%= error %></span>
+            </div>
+            <% } %>
+
+            <form action="/login" method="POST" id="login-form">
+                <div class="form-group">
+                    <label for="usuario">Usuario</label>
+                    <input
+                        type="text"
+                        id="usuario"
+                        name="usuario"
+                        placeholder="Ingresa tu usuario"
+                        required
+                        autocomplete="username"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="contraseña">Contraseña</label>
+                    <input
+                        type="password"
+                        id="contraseña"
+                        name="contraseña"
+                        placeholder="••••••••"
+                        required
+                        autocomplete="current-password"
+                    >
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full" id="btn-login">
+                    🔐 Ingresar al sistema
+                </button>
+            </form>
+
+            <p style="text-align:center; margin-top:1.5rem; font-size:0.8rem; color:var(--text-dim);">
+                Backend corriendo en
+                <span style="color:var(--primary-light); font-weight:600;">localhost:3000</span>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('login-form').addEventListener('submit', function() {
+            const btn = document.getElementById('btn-login');
+            btn.textContent = '⏳ Verificando...';
+            btn.disabled = true;
+        });
+    </script>
+</body>
+</html>

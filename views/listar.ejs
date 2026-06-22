@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Préstamos — Panel Admin</title>
+    <meta name="description" content="Gestión completa de préstamos de dinero">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="/menu" class="navbar-brand">
+            <span class="brand-dot"></span>
+            Panel Admin
+        </a>
+        <div class="navbar-links">
+            <a href="/menu">🏠 Menú</a>
+            <a href="/logout" class="nav-logout">🚪 Cerrar sesión</a>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <% if (error) { %>
+        <div class="alert alert-error">
+            <span class="alert-icon">⚠️</span>
+            <span><%= error %></span>
+        </div>
+        <% } %>
+
+        <div class="card">
+            <div class="card-header">
+                <div>
+                    <h1 class="card-title">💰 Préstamos</h1>
+                    <p style="color:var(--text-muted); font-size:0.875rem; margin-top:0.25rem;">
+                        <span class="badge"><%= prestamos.length %> registros</span>
+                    </p>
+                </div>
+                <a href="/prestamos/nuevo" class="btn btn-primary" id="btn-nuevo-prestamo">
+                    + Nuevo Préstamo
+                </a>
+            </div>
+
+            <% if (prestamos.length === 0) { %>
+            <div class="empty-state">
+                <div class="empty-icon">📭</div>
+                <p>No hay préstamos registrados aún.</p>
+                <a href="/prestamos/nuevo" class="btn btn-primary" style="margin-top:1.5rem;">
+                    + Crear primer préstamo
+                </a>
+            </div>
+            <% } else { %>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Cliente</th>
+                            <th>Monto</th>
+                            <th>Tasa %</th>
+                            <th>Plazo</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% prestamos.forEach(prestamo => { %>
+                        <tr>
+                            <td class="td-id">#<%= prestamo.id %></td>
+                            <td>
+                                <div class="avatar-cell">
+                                    <div class="avatar">
+                                        <%= prestamo.cliente ? prestamo.cliente.charAt(0).toUpperCase() : '?' %>
+                                    </div>
+                                    <div>
+                                        <div class="user-name"><%= prestamo.cliente %></div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <span style="font-weight:600; color:var(--text);">
+                                    $<%= Number(prestamo.monto).toLocaleString('es-CO', { minimumFractionDigits: 2 }) %>
+                                </span>
+                            </td>
+                            <td>
+                                <span style="color:var(--text);"><%= prestamo.tasa_interes %>%</span>
+                            </td>
+                            <td>
+                                <span style="color:var(--text-muted);"><%= prestamo.plazo_meses %> meses</span>
+                            </td>
+                            <td>
+                                <%
+                                  let badgeClass = 'badge';
+                                  if (prestamo.estado === 'Aprobado' || prestamo.estado === 'Pagado') {
+                                    badgeClass += ' badge-success';
+                                  } else if (prestamo.estado === 'Pendiente') {
+                                    badgeClass += ' badge-warning';
+                                  } else if (prestamo.estado === 'Rechazado') {
+                                    badgeClass += ' badge-danger';
+                                  }
+                                %>
+                                <span class="<%= badgeClass %>"><%= prestamo.estado %></span>
+                            </td>
+                            <td>
+                                <div class="actions">
+                                    <a href="/prestamos/editar/<%= prestamo.id %>"
+                                       class="btn btn-ghost btn-sm"
+                                       id="btn-editar-<%= prestamo.id %>">
+                                        ✏️ Editar
+                                    </a>
+                                    <form action="/prestamos/eliminar" method="POST"
+                                          style="display:inline;"
+                                          onsubmit="return confirm('¿Seguro que deseas eliminar el préstamo de <%= prestamo.cliente %>?')">
+                                        <input type="hidden" name="id" value="<%= prestamo.id %>">
+                                        <button type="submit"
+                                                class="btn btn-danger btn-sm"
+                                                id="btn-eliminar-<%= prestamo.id %>">
+                                            🗑️ Eliminar
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                        <% }); %>
+                    </tbody>
+                </table>
+            </div>
+            <% } %>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menú Principal — Panel Admin</title>
+    <meta name="description" content="Menú principal del panel de administración">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="/menu" class="navbar-brand">
+            <span class="brand-dot"></span>
+            Panel Admin
+        </a>
+        <div class="navbar-links">
+            <a href="/prestamos">💰 Préstamos</a>
+            <a href="/logout" class="nav-logout">🚪 Cerrar sesión</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="card">
+            <div class="welcome-hero">
+                <h1>¡Bienvenido! 👋</h1>
+                <p>Has iniciado sesión correctamente. ¿Qué deseas hacer hoy?</p>
+            </div>
+
+            <div class="menu-grid">
+                <a href="/prestamos" class="menu-item" id="menu-prestamos">
+                    <div class="item-icon">💰</div>
+                    <div>
+                        <div class="item-label">Préstamos</div>
+                        <div class="item-desc">Ver, crear, editar y eliminar préstamos</div>
+                    </div>
+                </a>
+
+                <a href="/logout" class="menu-item" id="menu-logout"
+                   style="border-color: rgba(239,68,68,0.2);"
+                   onmouseover="this.style.borderColor='rgba(239,68,68,0.5)'; this.style.background='rgba(239,68,68,0.06)'"
+                   onmouseout="this.style.borderColor='rgba(239,68,68,0.2)'; this.style.background=''">
+                    <div class="item-icon" style="background: linear-gradient(135deg, #ef4444, #f97316);">
+                        🚪
+                    </div>
+                    <div>
+                        <div class="item-label">Cerrar Sesión</div>
+                        <div class="item-desc">Finalizar sesión actual</div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

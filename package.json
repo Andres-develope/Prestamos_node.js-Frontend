@@ -1,0 +1,19 @@
+{
+  "type": "module",
+  "name": "fronted-proy-28",
+  "version": "1.0.0",
+  "description": "Frontend EJS conectado a API REST en puerto 3000",
+  "main": "index.js",
+  "scripts": {
+    "dev": "node index.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "ejs": "^6.0.1",
+    "express": "^5.2.1",
+    "express-session": "^1.19.0",
+    "node-fetch": "^3.3.2"
+  }
+}
